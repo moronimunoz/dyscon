@@ -1,0 +1,26 @@
+{
+  "seo_titulo": "Nosotros | DyScon S.A.",
+  "seo_descripcion": "DyScon S.A. es una empresa constructora de Rosario con más de 20 años de experiencia en obras públicas y privadas.",
+  "hero": {
+    "titulo": "Nosotros",
+    "bajada": "Comprometido con el futuro de las ciudades",
+    "imagen": "/img/nosotros/equipo.jpeg"
+  },
+  "descripcion": {
+    "titulo": "DyScon S. A.",
+    "subtitulo": "Empresa constructora",
+    "texto": "<p>En DYSCON S.A. trabajamos para transformar ideas en obras que mejoran la vida de las personas y el desarrollo de las comunidades. Con una sólida trayectoria y un equipo de profesionales especializados, desarrollamos proyectos de diversa escala y complejidad, en todo el país.</p>"
+  },
+  "tarjetas": [
+    {
+      "titulo": "Objetivos",
+      "imagen": "/img/nosotros/obra.jpg",
+      "texto": "<p>Con el objeto de materializar y concretar los proyectos de quienes nos eligen, implementamos soluciones estratégicas de planificación, organización, dirección y ejecución dentro de los estándares requeridos, asegurando el fiel cumplimiento de las condiciones que establecen nuestros comitentes.</p>"
+    },
+    {
+      "titulo": "Perspectiva",
+      "imagen": "/img/nosotros/00.jpg",
+      "texto": "<p>Nos dedicamos a la construcción de obras públicas y privadas dentro de las áreas de educación, salud, deportes y justicia; espacios y servicios públicos; unidades y conjuntos habitacionales; edificios en propiedad horizontal, etc.<br>Asumiendo los objetivos de ser una empresa altamente competitiva, de identidad propia liderando en la región con base en la ciudad de Rosario, reconocida por su capacidad operativa y cumplimiento. Comprometidos en la calidad, seguridad, higiene y condiciones ambientales.</p>"
+    }
+  ]
+}

@@ -7,6 +7,7 @@
    - Lee los datos de content/ (obras, novedades y cifras: se editan desde el panel Pages CMS).
    - Regenera docs/js/obras-data.js y docs/js/novedades-data.js, que el sitio carga como siempre
      (ya NO se editan a mano) y actualiza las cifras de docs/nosotros.html.
+   - Rellena los textos de las páginas Nosotros y Contacto desde content/paginas/ (panel: "Página · Nosotros" y "Página · Contacto").
    - Las obras/novedades con publicada:false (borradores) no salen en el sitio.
    - Copia docs/obra.html y docs/novedad.html como plantilla y crea:
        docs/obra-<id>.html       docs/novedad-<id>.html
@@ -21,7 +22,7 @@
    ========================================================= */
 const fs = require('fs');
 const path = require('path');
-const { cargarObras, cargarNovedades, cargarCifras, cargarTrayectoria, cargarProyectoDestacado, cargarSeccionesInicio } = require('./scripts/contenido');
+const { cargarPagina, cargarObras, cargarNovedades, cargarCifras, cargarTrayectoria, cargarProyectoDestacado, cargarSeccionesInicio } = require('./scripts/contenido');
 const { resolverCoordenadas } = require('./scripts/ubicaciones');
 
 /* ---------- CONFIGURACIÓN ---------- */
@@ -256,6 +257,165 @@ if (fs.existsSync(path.join(DOCS, 'index.html'))) {
   const SECCIONES = cargarSeccionesInicio();
   if (SECCIONES) html = ordenarSecciones(html, SECCIONES, 'index.html', avisos);
   fs.writeFileSync(path.join(DOCS, 'index.html'), html);
+}
+
+/* ---------- Textos de las páginas Nosotros y Contacto ----------
+   Salen de content/paginas/nosotros.json y contacto.json (panel: "Página · Nosotros" y "Página · Contacto").
+   Se reescribe lo que hay entre las marcas <!-- HERO:inicio --> ... <!-- HERO:fin --> (y DESCRIPCION, TARJETAS,
+   FORM-TITULO, FORM-IMG, FORM-TEXTO, FORM-BOTON) de docs/nosotros.html y docs/contacto.html: no las borres.
+   Debe correr ANTES del bloque de SEO: de acá salen el <title> y la descripción que se usan al compartir. */
+const ETIQUETAS_OK = new Set(['p', 'br', 'strong', 'b', 'em', 'i', 'u', 'a', 'ul', 'ol', 'li']);
+// Del texto con formato del panel solo se dejan etiquetas simples (párrafos, negrita, listas, enlaces seguros)
+function htmlSeguro(t) {
+  return String(t == null ? '' : t)
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<\s*(script|style|iframe|object|embed)\b[\s\S]*?<\s*\/\s*\1\s*>/gi, '')
+    .replace(/<(\/?)([a-zA-Z][a-zA-Z0-9]*)\b([^>]*)>/g, (m, cierre, tag, attrs) => {
+      tag = tag.toLowerCase();
+      if (!ETIQUETAS_OK.has(tag)) return '';
+      if (cierre) return `</${tag}>`;
+      if (tag === 'br') return '<br>';
+      if (tag === 'a') {
+        const h = (attrs.match(/href\s*=\s*"([^"]*)"/i) || attrs.match(/href\s*=\s*'([^']*)'/i) || [])[1];
+        const u = enlaceSeguro(h ? h.replace(/&amp;/g, '&') : '');
+        return u ? `<a href="${esc(u)}"${/^https?:/i.test(u) ? ' target="_blank" rel="noopener"' : ''}>` : '<a>';
+      }
+      return `<${tag}>`;
+    }).trim();
+}
+const cuerpoHtml = v => { const s = htmlSeguro(v); return !s ? '' : /<p[\s>]/i.test(s) ? s : `<p>${s}</p>`; };
+const txt = v => esc(String(v == null ? '' : v).replace(/\s+/g, ' ').trim());
+const sinAnios = html => aniosCifra ? html.replace(/([Mm]ás de )\d+( años)/g, `$1${aniosCifra.valor}$2`) : html;
+// Foto de una página: ruta dentro de docs/ (el panel la guarda como "/img/paginas/foto.jpg"). Si no existe, se usa la de siempre.
+function fotoPagina(v, porDefecto, archivo) {
+  const r = String(v || '').trim().replace(/^\/+/, '');
+  if (!r) return porDefecto;
+  if (!/^[\w\-./ ]+$/.test(r) || r.includes('..') || !fs.existsSync(path.join(DOCS, r))) {
+    avisos.push(`${archivo}: la imagen "${v}" no existe o tiene un nombre no válido; se usa la de siempre.`);
+    return porDefecto;
+  }
+  return encodeURI(r);
+}
+const ICONO_PIN = '<svg class="icon">\n                <use href="#i-pin" />\n              </svg>';
+const ICONO_TEL = '<svg class="icon">\n                <use href="#i-telefono" />\n              </svg>';
+const ICONO_RELOJ = '<svg class="icon">\n                <use href="#i-reloj" />\n              </svg>';
+const ICONO_MAIL = '<svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>';
+const FLECHA = '<svg class="icon">\n              <use href="#i-flecha" />\n            </svg>';
+// "(0341) 421-8391" -> "+543414218391" (si ya empieza con +, se respeta)
+function telefonoEnlace(t) {
+  const s = String(t || '').trim(), d = s.replace(/\D/g, '');
+  if (!d) return '';
+  return s.startsWith('+') ? '+' + d : '+54' + d.replace(/^0+/, '');
+}
+function heroPagina(h, migas, fotoDefecto, tituloDefecto, archivo) {
+  h = h || {};
+  return `<section class="page-hero page-hero--img">
+      <div class="hero-fondo" style="background-image:url('${fotoPagina(h.imagen, fotoDefecto, archivo)}')"></div>
+      <div class="contenedor">
+        <p class="migas"><a href="index.html">Inicio</a> / ${migas}</p>
+        <h1>${txt(h.titulo) || tituloDefecto}</h1>${txt(h.bajada) ? `\n        <p>${txt(h.bajada)}</p>` : ''}
+      </div>
+    </section>`;
+}
+function aplicarPagina(archivo, json, bloques) {
+  if (!json || !fs.existsSync(path.join(DOCS, archivo))) return;
+  let html = leer(archivo);
+  const titulo = String(json.seo_titulo || '').trim(), desc = String(json.seo_descripcion || '').replace(/\s+/g, ' ').trim();
+  if (titulo) html = html.replace(/(<title>)[\s\S]*?(<\/title>)/, (m, a, b) => a + esc(sinAnios(titulo)) + b);
+  if (desc) html = html.replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, (m, a, b) => a + esc(sinAnios(desc)) + b);
+  Object.entries(bloques).forEach(([nombre, contenido]) => { html = entreMarcas(html, nombre, sinAnios(contenido), archivo, avisos); });
+  fs.writeFileSync(path.join(DOCS, archivo), html);
+}
+
+const PAG_NOSOTROS = cargarPagina('nosotros'), PAG_CONTACTO = cargarPagina('contacto');
+
+if (PAG_NOSOTROS) {
+  const d = PAG_NOSOTROS.descripcion || {};
+  const tarjetas = (PAG_NOSOTROS.tarjetas || []).filter(t => t && (txt(t.titulo) || cuerpoHtml(t.texto))).map(t => `      <article class="obra-card tarjeta reveal">
+        <div class="tarjeta-img" style="background-image:url('${fotoPagina(t.imagen, 'img/nosotros/obra.jpg', 'nosotros.html')}')">
+          <h2>${txt(t.titulo)}</h2>
+        </div>
+        <div class="tarjeta-cuerpo">
+          ${cuerpoHtml(t.texto)}
+        </div>
+      </article>`);
+  aplicarPagina('nosotros.html', PAG_NOSOTROS, {
+    'HERO': '\n    ' + heroPagina(PAG_NOSOTROS.hero, 'Nosotros', 'img/nosotros/equipo.jpeg', 'Nosotros', 'nosotros.html') + '\n    ',
+    'DESCRIPCION': `\n    <section class="contenedor descripcion reveal">
+      <div class="descripcion-card">
+        <div class="descripcion-cab">
+          <h2>${txt(d.titulo)}</h2>${txt(d.subtitulo) ? `\n          <p>${txt(d.subtitulo)}</p>` : ''}
+        </div>
+        <div class="descripcion-cuerpo">
+          ${cuerpoHtml(d.texto)}
+        </div>
+      </div>
+    </section>\n    `,
+    'TARJETAS': '\n\n' + tarjetas.join('\n\n') + '\n\n'
+  });
+}
+
+if (PAG_CONTACTO) {
+  const c = PAG_CONTACTO.tarjeta_datos || {}, f = PAG_CONTACTO.formulario || {};
+  const MOTIVOS_OK = ['consulta', 'proveedor', 'trabajo', 'otro'];
+  const fotosPorDefecto = ['img/contacto/retro.jpg', 'img/contacto/team.jpg'];
+  const tarjetas = (PAG_CONTACTO.tarjetas || []).filter(t => t && (txt(t.titulo) || txt(t.texto))).map((t, i) => `      <article class="obra-card tarjeta reveal">
+        <div class="tarjeta-img" style="background-image:url('${fotoPagina(t.imagen, fotosPorDefecto[i] || fotosPorDefecto[0], 'contacto.html')}')">
+          <h2>${txt(t.titulo)}</h2>
+        </div>
+        <div class="tarjeta-cuerpo">
+          <p>${txt(t.destacado) ? `\n            <strong>${txt(t.destacado)}</strong><br>` : ''}
+            ${txt(t.texto)}
+          </p>${txt(t.boton) ? `\n          <a href="#escribinos" class="btn btn--borde" data-motivo="${MOTIVOS_OK.includes(t.motivo) ? t.motivo : 'consulta'}">${txt(t.boton)} ${FLECHA}</a>` : ''}
+        </div>
+      </article>`);
+  const tel = telefonoEnlace(c.telefono);
+  const lineas = [c.lugar, c.direccion, c.localidad].map(txt).filter(Boolean);
+  const consultaMapa = String(c.mapa || '').trim() || [c.direccion, String(c.localidad || '').replace(/\s+-\s+/g, ', ')].filter(Boolean).join(', ');
+  const mapa = 'https://www.google.com/maps?q=' + encodeURIComponent(consultaMapa).replace(/%20/g, '+').replace(/%2C/g, ',');
+  const items = [];
+  if (txt(c.horario)) items.push(`            <li>
+              ${ICONO_RELOJ}
+              <span>${txt(c.horario)}</span>
+            </li>`);
+  if (lineas.length) items.push(`            <li>
+              ${ICONO_PIN}
+              <a href="${esc(mapa)}" target="_blank"
+                rel="noopener">${lineas.join('<br>')}</a>
+            </li>`);
+  if (tel) items.push(`            <li>
+              ${ICONO_TEL}
+              <a href="tel:${esc(tel)}">${txt(c.telefono)}</a>
+            </li>`);
+  // El mail se muestra solo si hay "correo" en config/sitio.json (lo completa main.js)
+  if (CONFIG.empresa && CONFIG.empresa.correo) items.push(`            <li>
+              ${ICONO_MAIL}
+              <a id="email-contacto" href="contacto.html">Escribinos por email</a>
+            </li>`);
+  // Los datos de la empresa que lee Google (config/sitio.json) siguen a lo que se muestra acá
+  if (CONFIG.empresa) { if (tel) CONFIG.empresa.telefono = tel; if (c.direccion) CONFIG.empresa.calle = String(c.direccion).trim(); }
+  aplicarPagina('contacto.html', PAG_CONTACTO, {
+    'HERO': '\n    ' + heroPagina(PAG_CONTACTO.hero, 'Contacto', 'img/contacto/portada.jpg', 'Contacto', 'contacto.html') + '\n    ',
+    'TARJETAS': '\n\n' + tarjetas.join('\n\n') + `
+
+      <article class="obra-card tarjeta reveal">
+        <div class="tarjeta-img" style="background-image:url('${fotoPagina(c.imagen, 'img/contacto/brown.png', 'contacto.html')}')">
+          <h2>${txt(c.titulo)}</h2>
+        </div>
+        <div class="tarjeta-cuerpo">
+          <ul class="contacto-lista">
+${items.join('\n')}
+          </ul>
+        </div>
+      </article>
+
+    `,
+    'FORM-TITULO': `<h2 class="titulo">${txt(f.titulo)}</h2>`,
+    'FORM-IMG': `<div class="form-img" style="background-image:url('${fotoPagina(f.imagen, 'img/contacto/formulario.jpg', 'contacto.html')}')" role="img"
+          aria-label="Detalle de una obra de DyScon"></div>`,
+    'FORM-TEXTO': `<h3>${txt(f.subtitulo)}</h3>${txt(f.texto) ? `\n          <p>${txt(f.texto)}</p>` : ''}`,
+    'FORM-BOTON': `<button type="submit" class="btn btn--teal">${txt(f.boton) || 'Enviar mensaje'}</button>`
+  });
 }
 
 /* ---------- SEO de las páginas fijas ----------

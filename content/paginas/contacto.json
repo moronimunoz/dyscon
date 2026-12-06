@@ -1,0 +1,44 @@
+{
+  "seo_titulo": "Contacto | DyScon S.A.",
+  "seo_descripcion": "Contactate con DyScon S.A. Oficina central en Brown 2063, Rosario, Santa Fe. Tel: (0341) 421-7667.",
+  "hero": {
+    "titulo": "Contacto",
+    "bajada": "Contanos sobre tu proyecto. Estamos para ayudarte a concretarlo.",
+    "imagen": "/img/contacto/portada.jpg"
+  },
+  "tarjetas": [
+    {
+      "titulo": "Sumate como proveedor",
+      "imagen": "/img/contacto/retro.jpg",
+      "destacado": "Crezcamos juntos, construyendo grandes proyectos.",
+      "texto": "Buscamos proveedores comprometidos con la calidad, la responsabilidad y la excelencia. Queremos establecer alianzas estratégicas con empresas y profesionales que compartan nuestra visión y nos acompañen en el desarrollo de nuevas obras y oportunidades. Si querés formar parte de una red de trabajo basada en la confianza y el crecimiento mutuo, nos gustaría conocerte.",
+      "boton": "Quiero ser proveedor",
+      "motivo": "proveedor"
+    },
+    {
+      "titulo": "Únete a nuestro equipo",
+      "imagen": "/img/contacto/team.jpg",
+      "destacado": "Tu talento puede construir el futuro.",
+      "texto": "En DyScon creemos que el crecimiento de una empresa comienza con las personas que la hacen posible. Buscamos profesionales y trabajadores con iniciativa, compromiso y ganas de superarse, dispuestos a asumir nuevos desafíos y aportar su talento a cada proyecto. Si querés crecer profesionalmente y ser parte de un equipo que transforma ideas en obras concretas, queremos conocerte.",
+      "boton": "Quiero postularme",
+      "motivo": "trabajo"
+    }
+  ],
+  "tarjeta_datos": {
+    "titulo": "Contactanos",
+    "imagen": "/img/contacto/brown.png",
+    "horario": "Lunes a viernes de 8hs a 17hs",
+    "lugar": "Edificio Sapphira",
+    "direccion": "Brown 2063 piso 2-4",
+    "localidad": "Rosario - Santa Fe",
+    "mapa": "Brown 2063, Rosario, Santa Fe",
+    "telefono": "(0341) 421-7667"
+  },
+  "formulario": {
+    "titulo": "Escribinos",
+    "imagen": "/img/contacto/formulario.jpg",
+    "subtitulo": "Contanos sobre tu proyecto",
+    "texto": "¿Tenés una consulta, querés presupuestar una obra, ofrecer tus servicios o sumarte al equipo? Completá el formulario y nuestro equipo se va a comunicar con vos.",
+    "boton": "Enviar mensaje"
+  }
+}

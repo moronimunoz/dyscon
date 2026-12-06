@@ -27,7 +27,7 @@ catch { console.error('Falta instalar sharp. Corré primero:  npm install'); pro
 const { cargarObras, cargarNovedades } = require('./scripts/contenido');
 
 const DOCS = path.join(__dirname, 'docs');
-const CARPETAS = ['img/obras', 'img/novedades', 'img/destacado'];
+const CARPETAS = ['img/obras', 'img/novedades', 'img/destacado', 'img/nosotros', 'img/contacto'];
 const FORZAR = process.argv.includes('--forzar');
 const MAX_LADO = 2400;                                       // lado más largo de una foto nueva
 

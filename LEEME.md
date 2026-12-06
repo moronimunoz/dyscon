@@ -96,3 +96,15 @@ sin uso puede ser uno que falta vincular a su obra.
   abrir `https://raw.githubusercontent.com/moronimunoz/dyscon-cms/<código-del-commit>/<ruta-del-archivo>` con el código de un commit anterior.
 - Copia fuera de GitHub: *Code > Download ZIP* en la página principal del repositorio, guardada cada tanto en el Drive de la empresa.
 - Detalle completo en el "Manual del administrador": `MANUAL-ADMINISTRADOR.md`.
+
+## Formulario de contacto y panel de mensajes (Cloudflare)
+El formulario ya no usa Formspree ni Turnstile: envía a `/api/contacto`, un Worker (`worker/index.js`) que guarda los mensajes en D1 y los adjuntos en R2.
+El cliente los ve en `/admin` (protegido con Cloudflare Access): ver, marcar leído, filtrar por motivo, borrar y exportar a CSV.
+Instalación y pruebas locales: `INSTALAR-FORMULARIO.md`. (Las guías que mencionan Formspree quedaron desactualizadas en ese punto.)
+
+## Textos de las páginas Nosotros y Contacto
+Se editan desde el panel en **Página · Nosotros** y **Página · Contacto** (títulos, frases, presentación, tarjetas, horario, dirección, teléfono, textos del formulario,
+fotos y el título/descripción que ve Google). `build.js` los vuelca en `docs/nosotros.html` y `docs/contacto.html` entre las marcas
+`<!-- HERO:inicio -->`, `DESCRIPCION`, `TARJETAS`, `FORM-TITULO`, `FORM-IMG`, `FORM-TEXTO` y `FORM-BOTON`: **no borrar esas marcas** y no editar a mano lo que hay entre ellas.
+El texto con formato solo conserva párrafos, negrita, cursiva, listas y enlaces; lo demás se descarta. "Más de N años" se actualiza solo con la cifra de años.
+El mail de la tarjeta Contactanos aparece solo si se completa "correo" en **Contacto (WhatsApp y mail)**.
