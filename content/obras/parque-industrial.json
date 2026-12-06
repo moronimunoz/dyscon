@@ -1,0 +1,52 @@
+{
+  "publicada": true,
+  "orden": 50,
+  "destacada": 1,
+  "nombre": "Parque Industrial - Nodo",
+  "categoria": "Espacio Público",
+  "tipo": "colaboracion",
+  "con": "<b>Del Sol</b> - Empresa Constructora",
+  "estado": "obra",
+  "comitente": "Grupo Nasini y Mariano Schor",
+  "ubicacion": "Villa Gdor. Gálvez · Santa Fe",
+  "mapa": "X98V+JHG Villa Gdor. Gálvez, Santa Fe",
+  "direccion": "Villa Gobernador Gálvez, Santa Fe",
+  "superficie": "10 Hectáreas",
+  "plazo": "Febrero 2026 - En ejecución.",
+  "descripcion": [
+    "<p>Con foco en la industria alimenticia y una apuesta fuerte a la infraestructura, un nuevo parque industrial busca abrirse camino en el cordón sur del Gran Rosario. Se trata de <strong>Nodo</strong>, un desarrollo privado impulsado por <strong>Grupo Nasini</strong> Inversiones junto a <strong>Mariano Schor</strong>, de la constructora <strong>Dyscon</strong>, que ya puso en marcha las obras y apunta a captar empresas que hoy operan “atrapadas” dentro del tejido urbano.</p>"
+  ],
+  "miniatura": "parque-industrial/01.jpg",
+  "fotos": [
+    "parque-industrial/00.jpg",
+    "parque-industrial/01.jpg",
+    "parque-industrial/02.jpg",
+    "parque-industrial/03.jpg",
+    "parque-industrial/04.jpg",
+    "parque-industrial/05.jpg",
+    "parque-industrial/06.jpg",
+    "parque-industrial/07.jpg",
+    "parque-industrial/11.jpg",
+    "parque-industrial/12.jpg",
+    "parque-industrial/13.jpg",
+    "parque-industrial/14.jpg",
+    "parque-industrial/15.jpg",
+    "parque-industrial/16.jpg",
+    "parque-industrial/17.jpg",
+    "parque-industrial/18.jpg",
+    "parque-industrial/19.jpg",
+    "parque-industrial/20.jpg",
+    "parque-industrial/21.jpg",
+    "parque-industrial/22.jpg",
+    "parque-industrial/23.jpg",
+    "parque-industrial/24.jpg",
+    "parque-industrial/25.jpeg"
+  ],
+  "videos": [
+    {
+      "archivo": "obras/nodo.mp4",
+      "poster": "parque-industrial/poster.jpg",
+      "vertical": false
+    }
+  ]
+}

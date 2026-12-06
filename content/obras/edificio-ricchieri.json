@@ -1,0 +1,15 @@
+{
+  "publicada": false,
+  "orden": 220,
+  "nombre": "Edificio Ricchieri",
+  "categoria": "Viviendas",
+  "tipo": "propia",
+  "estado": "inicio",
+  "ubicacion": "Rosario · Santa Fe",
+  "fotos": [
+    "edificio-ricchieri/00.jpeg",
+    "edificio-ricchieri/01.jpeg",
+    "edificio-ricchieri/02.jpeg",
+    "edificio-ricchieri/03.jpeg"
+  ]
+}

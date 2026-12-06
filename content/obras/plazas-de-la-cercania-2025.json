@@ -1,0 +1,56 @@
+{
+  "publicada": true,
+  "orden": 240,
+  "nombre": "Plazas de cercanía – Presupuesto Participativo 2025",
+  "categoria": "Espacio Público",
+  "tipo": "colaboracion",
+  "con": "<b>Del Sol</b> - Empresa Constructora",
+  "estado": "terminado",
+  "comitente": "Municipalidad de Rosario.",
+  "ubicacion": "Rosario · Santa Fe",
+  "mapa": "-32.92358017563398, -60.695954530438286",
+  "direccion": "Plaza J. Wesley, Rosario, Santa Fe",
+  "ubicaciones_extra": [
+    {
+      "nombre": "Plaza Pinocho",
+      "mapa": "-32.90706129122558, -60.696308279900045"
+    },
+    {
+      "nombre": "Plaza de las Americas",
+      "mapa": "-32.934123152611406, -60.66773111168216"
+    },
+    {
+      "nombre": "Plaza Maradona y Matienzo",
+      "mapa": "-32.97997849834854, -60.69255963585969"
+    },
+    {
+      "nombre": "Plaza Yugoslavia",
+      "mapa": "-33.00378707654079, -60.66208739638971"
+    },
+    {
+      "nombre": "Plazoleta Posta del Rosario de los Arroyos",
+      "mapa": "-32.97479402605114, -60.63333185605589"
+    }
+  ],
+  "plazo": "Agosto 2025 - Junio 2026 ",
+  "resumen": "<p>Ejecución de obras de renovación y puesta en valor de plazas de cercanía seleccionadas mediante el Presupuesto Participativo 2025.</p>",
+  "descripcion": [
+    "<p>Ejecución de obras de renovación y puesta en valor de plazas de cercanía seleccionadas mediante el Presupuesto Participativo 2025. El proyecto contempla intervenciones en distintos sectores de la ciudad, con trabajos de veredas, rampas, pintura, instalación de juegos infantiles y equipamiento urbano, parquización, iluminación y mejoras generales de infraestructura.</p><p>La licitación previó hasta seis frentes de trabajo simultáneos. Entre los espacios incluidos en el programa se encuentran <strong>Plaza Pinocho, Plaza de las Américas, Plaza John Wesley, Plaza Maradona y Matienzo, Plaza Yugoslavia y Plazoleta Posta de los Arroyos.</strong></p>"
+  ],
+  "miniatura": "/img/obras/mw7e2tuc-kw4usbh0.jpeg",
+  "portada": "/img/obras/mw7e2l3i-b00mi4ps.jpeg",
+  "fotos": [
+    "/img/obras/mw7e2tuc-kw4usbh0.jpeg",
+    "/img/obras/mw7e2l3i-b00mi4ps.jpeg",
+    "/img/obras/mw7e2q6r-l3oo6173.jpeg",
+    "/img/obras/mw8ndqfm-r35owesx.png",
+    "/img/obras/mw8ndygv-ss12dgut.jpeg",
+    "/img/obras/mw8neeri-gu3ldwmn.jpeg",
+    "/img/obras/mw8nekgh-pa03ml22.jpeg",
+    "/img/obras/mwbemqji-qw4ztv01.jpg",
+    "/img/obras/mwbewbi5-wqlkaqmk.jpeg",
+    "/img/obras/mwbewe0x-yguf31uv.jpeg",
+    "/img/obras/mwbewjg0-1bsjb9xm.jpeg",
+    "/img/obras/mwbewlue-o7wk1kl9.jpeg"
+  ]
+}
