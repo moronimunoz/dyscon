@@ -11,13 +11,13 @@
   "direccion": "Plaza San Martin, Rosario, Santa Fe",
   "superficie": "14.000 m².",
   "plazo": "Noviembre, 2014 - Mayo, 2015.",
-  "portada": "plaza-san-martin/00.jpg",
+  "portada": "/img/obras/plaza-san-martin/00.jpg",
   "fotos": [
-    "plaza-san-martin/04.webp",
-    "plaza-san-martin/01.webp",
-    "plaza-san-martin/02.webp",
-    "plaza-san-martin/03.webp",
-    "plaza-san-martin/00.jpg",
-    "plaza-san-martin/05.jpg"
+    "/img/obras/plaza-san-martin/04.webp",
+    "/img/obras/plaza-san-martin/01.webp",
+    "/img/obras/plaza-san-martin/02.webp",
+    "/img/obras/plaza-san-martin/03.webp",
+    "/img/obras/plaza-san-martin/00.jpg",
+    "/img/obras/plaza-san-martin/05.jpg"
   ]
 }

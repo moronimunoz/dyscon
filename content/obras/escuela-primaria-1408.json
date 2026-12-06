@@ -17,12 +17,12 @@
   "descripcion": [
     "<p>La Escuela Primaria Nuevo Alberdi está ubicada en el barrio Nuevo Alberdi, zona norte de la ciudad de Rosario, Santa Fe. Se desarrolla en un solo nivel compuesto por 8 aulas agrupables, un salón de usos múltiples, una cantina y espacio para cocinar y un gran patio semicubierto.</p>"
   ],
-  "portada": "escuela-primaria-1408/00.jpg",
+  "portada": "/img/obras/escuela-primaria-1408/00.jpg",
   "fotos": [
     "/img/obras/mwm90ljn-9zjx3brj.jpeg",
-    "escuela-primaria-1408/00.jpg",
+    "/img/obras/escuela-primaria-1408/00.jpg",
     "/img/obras/mwm90iol-dbqhel4a.jpeg",
-    "escuela-primaria-1408/01.jpeg",
-    "escuela-primaria-1408/02.jpeg"
+    "/img/obras/escuela-primaria-1408/01.jpeg",
+    "/img/obras/escuela-primaria-1408/02.jpeg"
   ]
 }

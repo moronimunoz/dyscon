@@ -11,16 +11,16 @@
   "direccion": "Monteagudo 1582-1600, Funes, Santa Fe",
   "superficie": "1.000 m².",
   "plazo": "Noviembre, 2022 - En ejecución.",
-  "portada": "samco-funes/00.jpg",
+  "portada": "/img/obras/samco-funes/00.jpg",
   "fotos": [
-    "samco-funes/00.jpg",
-    "samco-funes/01.jpg",
-    "samco-funes/02.jpg",
-    "samco-funes/03.jpg",
-    "samco-funes/04.jpg",
-    "samco-funes/05.jpg",
-    "samco-funes/06.jpg",
-    "samco-funes/07.jpg",
-    "samco-funes/08.jpg"
+    "/img/obras/samco-funes/00.jpg",
+    "/img/obras/samco-funes/01.jpg",
+    "/img/obras/samco-funes/02.jpg",
+    "/img/obras/samco-funes/03.jpg",
+    "/img/obras/samco-funes/04.jpg",
+    "/img/obras/samco-funes/05.jpg",
+    "/img/obras/samco-funes/06.jpg",
+    "/img/obras/samco-funes/07.jpg",
+    "/img/obras/samco-funes/08.jpg"
   ]
 }

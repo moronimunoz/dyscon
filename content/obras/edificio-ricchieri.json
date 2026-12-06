@@ -7,9 +7,9 @@
   "estado": "inicio",
   "ubicacion": "Rosario · Santa Fe",
   "fotos": [
-    "edificio-ricchieri/00.jpeg",
-    "edificio-ricchieri/01.jpeg",
-    "edificio-ricchieri/02.jpeg",
-    "edificio-ricchieri/03.jpeg"
+    "/img/obras/edificio-ricchieri/00.jpeg",
+    "/img/obras/edificio-ricchieri/01.jpeg",
+    "/img/obras/edificio-ricchieri/02.jpeg",
+    "/img/obras/edificio-ricchieri/03.jpeg"
   ]
 }
