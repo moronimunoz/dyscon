@@ -7,7 +7,7 @@
   // Dirección de prueba. Cuando se pase al dominio definitivo (dysconsa.com.ar), cambiar acá y en config/sitio.json
   "routes": [
     {
-      "pattern": "cumorah.ar",
+      "pattern": "dyscon.cumorah.ar",
       "custom_domain": true
     }
   ],
