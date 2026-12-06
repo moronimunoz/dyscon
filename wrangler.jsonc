@@ -29,13 +29,7 @@
     {
       "binding": "DB",
       "database_name": "dyscon-mensajes",
-      "database_id": "REEMPLAZAR-POR-EL-ID-DE-D1"
-    }
-  ],
-  "r2_buckets": [
-    {
-      "binding": "ARCHIVOS",
-      "bucket_name": "dyscon-adjuntos"
+      "database_id": "e173f0f2-260b-4b0b-8392-fef7e7978120"
     }
   ],
   "vars": {
